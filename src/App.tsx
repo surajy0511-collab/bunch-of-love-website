@@ -6,15 +6,14 @@ import { Header } from './components/Header';
 import { ContactSection } from './components/ContactSection';
 import { QuickView } from './components/QuickView';
 import { CartProvider } from './context/CartContext';
-import { getLenis, useLenis } from './lib/scroll';
+import { scrollToTop, useLenis } from './lib/scroll';
 import About from './pages/About';
 import Home from './pages/Home';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    getLenis()?.scrollTo(0, { immediate: true });
-    window.scrollTo(0, 0);
+    scrollToTop();
   }, [pathname]);
   return null;
 }

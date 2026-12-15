@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
         className="relative block w-full overflow-hidden text-left transition-shadow duration-500 group-hover:shadow-[0_24px_50px_-28px_rgba(23,18,15,0.45)]"
       >
         <SmartImage
-          src={bouquetSrc(product.image)}
+          src={bouquetSrc(product.image, product.useOriginalImage)}
           alt={`${product.name} bouquet by Bunch of Love`}
           className="aspect-[4/5] w-full"
           imgClassName="transition-transform duration-[1.1s] ease-out group-hover:scale-[1.06]"

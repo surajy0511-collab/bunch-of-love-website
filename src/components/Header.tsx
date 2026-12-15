@@ -1,16 +1,22 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { useSectionNav } from '../lib/scroll';
+import { scrollToTop, useSectionNav } from '../lib/scroll';
 import { Logo } from './Logo';
 
 export function Header() {
   const { count, open } = useCart();
   const goSection = useSectionNav();
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+
+  const goHome = () => {
+    setMenu(false);
+    if (pathname === '/') scrollToTop();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,7 +38,7 @@ export function Header() {
       : 'nav-link text-[12px] uppercase tracking-[0.2em] text-ink/80 hover:text-ink';
     const id = `nav-${mobile ? 'mobile-' : ''}${l.label.toLowerCase().replace(/\s+/g, '-')}`;
     return l.to ? (
-      <Link to={l.to} className={cls} data-testid={id} onClick={() => setMenu(false)}>
+      <Link to={l.to} className={cls} data-testid={id} onClick={l.to === '/' ? goHome : () => setMenu(false)}>
         {l.label}
       </Link>
     ) : (
@@ -50,7 +56,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:h-20">
-        <Link to="/" data-testid="header-logo-link" aria-label="Bunch of Love home" onClick={() => setMenu(false)}>
+        <Link to="/" data-testid="header-logo-link" aria-label="Bunch of Love home" onClick={goHome}>
           <Logo className="h-16 lg:h-[76px]" />
         </Link>
         <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">

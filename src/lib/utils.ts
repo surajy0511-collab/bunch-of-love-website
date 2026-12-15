@@ -4,8 +4,8 @@ export const inr = (n: number) => `₹${new Intl.NumberFormat('en-IN').format(n)
 
 export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
-export const bouquetSrc = (file: string) =>
-  asset(`images/bouquets/${encodeURIComponent(file.replace(/\.(?:jpe?g)$/i, '.png')).replace(/%26/g, '&')}`);
+export const bouquetSrc = (file: string, useOriginalImage = false) =>
+  asset(`images/bouquets/${encodeURIComponent(useOriginalImage ? file : file.replace(/\.(?:jpe?g)$/i, '.png')).replace(/%26/g, '&')}`);
 
 export const LOGO_SRC = asset('images/brand/Bunch_of_Love_Logo.png');
 

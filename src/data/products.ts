@@ -6,6 +6,7 @@ export interface Product {
   price: number;
   category: Category;
   image: string;
+  useOriginalImage: boolean;
   occasionTags: string[];
 }
 
@@ -23,12 +24,13 @@ export const OCCASIONS: Record<Category, string[]> = {
 
 const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-const p = (name: string, price: number, category: Category, image: string, occasionTags: string[]): Product => ({
+const p = (name: string, price: number, category: Category, image: string, occasionTags: string[], useOriginalImage = false): Product => ({
   id: slug(name),
   name,
   price,
   category,
   image,
+  useOriginalImage,
   occasionTags,
 });
 
@@ -38,7 +40,7 @@ export const PRODUCTS: Product[] = [
   p('Sunshine Gerbera Posy', 899, 'Below1000', 'Sunshine Gerbera Posy-899-Below1000.jpg', ['Graduation', 'Farewell', 'Welcome Guests']),
   p('Magenta Mum Burst', 849, 'Below1000', 'Magenta Mum Burst-849-Below1000.jpg', ['Farewell', 'Graduation']),
   p('Pure White Alstroemeria Whisper', 799, 'Below1000', 'Pure White Alstroemeria Whisper-799-Below1000.jpg', ['Corporate', 'Welcome Guests']),
-  p("Snowdrift Baby's Breath", 499, 'Below1000', "Snowdrift Baby's Breath-499-Below1000.jpg", ['Welcome Guests', 'Graduation']),
+  p("Snowdrift Baby's Breath", 499, 'Below1000', "Snowdrift Baby's Breath-499-Below1000.jpg", ['Welcome Guests', 'Graduation'], true),
   p('Violet Aster Meadow', 999, 'Below1000', 'Violet Aster Meadow-999-Below1000.jpg', ['Farewell', 'Graduation']),
   p('Rosy Alstroemeria Cone', 849, 'Below1000', 'Rosy Alstroemeria Cone-849-Below1000.jpg', ['Farewell', 'Welcome Guests']),
   p('Peach Blush Gerbera Cloud', 999, 'Below1000', 'Peach Blush Gerbera Cloud-999-Below1000.jpg', ['Graduation', 'Farewell']),

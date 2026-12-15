@@ -48,7 +48,7 @@ export function QuickView() {
             <button onClick={close} aria-label="Close quick view" data-testid="quick-view-close" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center bg-ivory/90 text-ink transition-transform duration-300 hover:rotate-90">
               <X strokeWidth={1.3} />
             </button>
-            <SmartImage src={bouquetSrc(p.image)} alt={`${p.name} bouquet by Bunch of Love`} eager className="aspect-square w-full shrink-0 md:aspect-[4/5]" />
+            <SmartImage src={bouquetSrc(p.image, p.useOriginalImage)} alt={`${p.name} bouquet by Bunch of Love`} eager className="aspect-square w-full shrink-0 md:aspect-[4/5]" />
             <div className="flex shrink-0 flex-col justify-center p-6 sm:p-10">
               <p className="text-[11px] uppercase tracking-[0.25em] text-gold-deep">{CATEGORIES.find((c) => c.key === p.category)?.label}</p>
               <h2 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl" data-testid="quick-view-name">{p.name}</h2>

@@ -17,7 +17,7 @@ export function CartItem({ item }: { item: Item }) {
       className="flex gap-4 border-b border-ink/10 py-5"
       data-testid={`cart-item-${p.id}`}
     >
-      <SmartImage src={bouquetSrc(p.image)} alt={p.name} className="aspect-[4/5] w-20 shrink-0 sm:w-24" />
+      <SmartImage src={bouquetSrc(p.image, p.useOriginalImage)} alt={p.name} className="aspect-[4/5] w-20 shrink-0 sm:w-24" />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-serif text-lg leading-tight text-ink">{p.name}</h3>

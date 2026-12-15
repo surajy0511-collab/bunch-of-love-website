@@ -6,6 +6,11 @@ let lenis: Lenis | null = null;
 
 export const getLenis = () => lenis;
 
+export function scrollToTop() {
+  if (lenis) lenis.scrollTo(0, { immediate: true });
+  else window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
 export function useLenis() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
