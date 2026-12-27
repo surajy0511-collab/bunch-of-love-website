@@ -9,6 +9,7 @@ import { CartProvider } from './context/CartContext';
 import { scrollToTop, useLenis } from './lib/scroll';
 import About from './pages/About';
 import CustomBouquets from './pages/CustomBouquets';
+import ExoticBouquets from './pages/ExoticBouquets';
 import Home from './pages/Home';
 
 function ScrollToTop() {
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/custom-bouquets" element={<CustomBouquets />} />
+            <Route path="/exotic-bouquets" element={<ExoticBouquets />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>

@@ -79,6 +79,12 @@
   scrollbar-width: none;
 }
 
+.water-flow-video::-webkit-media-controls-start-playback-button,
+.exotic-bouquet-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 .marquee-track {
   animation: marquee 60s linear infinite;
 }

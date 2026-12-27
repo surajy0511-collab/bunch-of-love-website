@@ -127,7 +127,8 @@ export function ProductGrid({ category, setCategory }: Props) {
                 <motion.div
                   key={`${p.id}-${category}-${occasion}`}
                   initial={reduce ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.5, delay: Math.min(i, 8) * 0.04, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <ProductCard product={p} />

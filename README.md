@@ -16,6 +16,7 @@ Already set: WhatsApp number (+91 63625 80121) in `src/config.ts` and the offici
 | Founder photo (optional) | `public/images/founder/anjali-founder.jpg` |
 | Hero photo (to change later) | `public/images/hero/hero-bouquet.jpg` (keep the same name) |
 | Homepage water-flow video | `public/videos/homepage-water-flow.mp4` (muted, looping landscape crop) |
+| Exotic bouquet feature video | `public/videos/exotic-bouquet-showcase.mp4` (poster: `public/images/hero/exotic-bouquet-poster.jpg`) |
 | Customer review screenshots | `public/images/reviews/` |
 | Instagram link (optional) | `src/config.ts` → `INSTAGRAM_URL` |
 
@@ -65,9 +66,10 @@ The site uses hash-based routes (`/#/about`), so refreshing any page always work
 ```
 public/
   favicon.svg
-  videos/       ← homepage water-flow video
+  videos/       ← homepage water-flow and exotic-bouquet feature videos
   images/
     bouquets/   ← 41 current original product photos with backgrounds (exact filenames)
+    hero/       ← homepage and video poster images
     reviews/    ← customer review screenshots used in the homepage carousel
     brand/      ← Bunch_of_Love_Logo.png
     founder/    ← anjali-founder.jpg
@@ -78,11 +80,12 @@ src/
   components/          ← Header, HeroSection, PriceCategorySection, ProductGrid, ProductCard,
                          OccasionFilter, CartDrawer, CartItem, CustomBouquetSection,
                          BulkBookingSection, TestimonialsSection, Footer …
-  pages/Home.tsx, pages/About.tsx
+  pages/Home.tsx, pages/About.tsx, pages/CustomBouquets.tsx, pages/ExoticBouquets.tsx
 ```
 
 ## Notes
 
 - The supplied price list contains **41** distinct products after repeated title-and-price entries are deduplicated. Products marked “On enquiry” contact you on WhatsApp instead of entering the cart.
 - The homepage review carousel uses 17 customer screenshots from the supplied review PDF.
+- Background videos load shortly before they enter the viewport, pause when scrolled away, and remain poster-only for reduced-motion preferences.
 - Checkout opens WhatsApp with a pre-filled order; orders are confirmed by you on WhatsApp. The cart is not cleared automatically.

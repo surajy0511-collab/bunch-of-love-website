@@ -1,5 +1,6 @@
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
+import { DeferredAutoplayVideo } from './DeferredAutoplayVideo';
 import { asset } from '../lib/utils';
 
 const quote = 'Its not just flowers, its a feeling';
@@ -15,18 +16,12 @@ export function WaterFlowSection() {
       aria-label="A quiet moment by the water"
       className="relative isolate flex min-h-[320px] items-center justify-center overflow-hidden bg-[#10150f] sm:aspect-[12/5] sm:min-h-0"
     >
-      <video
-        aria-hidden="true"
-        autoPlay
-        className="absolute inset-0 h-full w-full object-cover"
-        loop
-        muted
-        playsInline
+      <DeferredAutoplayVideo
+        ariaHidden
+        className="water-flow-video absolute inset-0 h-full w-full object-cover"
         poster={asset('images/hero/water-flow-poster.jpg')}
-        preload="metadata"
-      >
-        <source src={asset('videos/homepage-water-flow.mp4')} type="video/mp4" />
-      </video>
+        src={asset('videos/homepage-water-flow.mp4')}
+      />
       <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
       <h2
         className="relative z-10 mx-5 w-full max-w-[1400px] text-center text-white drop-shadow-lg sm:mx-8"
