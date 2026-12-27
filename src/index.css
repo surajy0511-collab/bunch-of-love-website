@@ -88,6 +88,21 @@
   }
 }
 
+.review-marquee-viewport {
+  overflow: hidden;
+}
+.review-marquee-track {
+  animation: review-marquee 42s linear infinite;
+}
+.review-marquee-viewport:hover .review-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes review-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -108,6 +123,12 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
   .marquee-track {
+    animation: none;
+  }
+  .review-marquee-viewport {
+    overflow-x: auto;
+  }
+  .review-marquee-track {
     animation: none;
   }
 }

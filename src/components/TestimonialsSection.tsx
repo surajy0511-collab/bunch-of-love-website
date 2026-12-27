@@ -1,37 +1,54 @@
-import { Quote } from 'lucide-react';
 import { Eyebrow, Reveal } from './Reveal';
+import { asset } from '../lib/utils';
 
-// PLACEHOLDERS ONLY — replace with real customer words when available.
-const placeholders = [1, 2, 3];
+const reviews = Array.from({ length: 17 }, (_, index) =>
+  `customer-review-${String(index + 1).padStart(2, '0')}.jpg`,
+);
+
+function ReviewGroup({ duplicate = false }: { duplicate?: boolean }) {
+  return (
+    <div className="flex w-max shrink-0 gap-5 pr-5" aria-hidden={duplicate || undefined}>
+      {reviews.map((image, index) => (
+        <figure
+          key={image}
+          className="h-[420px] w-[min(78vw,290px)] shrink-0 overflow-hidden rounded-[24px] border border-gold/25 bg-white/70 p-2 shadow-[0_18px_40px_-28px_rgba(23,18,15,0.4)]"
+          data-testid={duplicate ? undefined : `customer-review-${index + 1}`}
+        >
+          <img
+            src={asset(`images/reviews/${image}`)}
+            alt={duplicate ? '' : `Customer review screenshot ${index + 1}`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain"
+          />
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export function TestimonialsSection() {
   return (
     <section className="mx-auto max-w-[1320px] px-5 py-24 sm:px-8 lg:py-32" data-testid="testimonials-section">
       <Reveal className="text-center">
         <div className="flex justify-center">
-          <Eyebrow>Kind Words</Eyebrow>
+          <Eyebrow>Customer Reviews</Eyebrow>
         </div>
         <h2 className="mt-6 font-serif text-4xl text-ink sm:text-5xl lg:text-6xl">
-          Love, <em className="text-gold-deep">Wrapped</em> in Flowers
+          Kind Words, <em className="text-gold-deep">Shared with Love</em>
         </h2>
       </Reveal>
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {placeholders.map((n, i) => (
-          <Reveal key={n} delay={i * 0.1}>
-            <figure className="relative h-full border border-dashed border-gold/50 bg-white/60 p-8" data-testid={`testimonial-placeholder-${n}`}>
-              <span className="absolute right-4 top-4 bg-sage/25 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-ink/70">
-                Placeholder
-              </span>
-              <Quote className="h-7 w-7 text-gold" strokeWidth={1.2} />
-              <blockquote className="mt-5 font-serif text-xl italic leading-snug text-ink/60">
-                Your customer’s testimonial will appear here once it has been shared with Bunch of Love.
-              </blockquote>
-              <figcaption className="mt-6 text-xs uppercase tracking-[0.2em] text-ink/50">— Customer name · Occasion</figcaption>
-            </figure>
-          </Reveal>
-        ))}
+      <div
+        className="review-marquee-viewport mt-14"
+        role="region"
+        aria-label="Customer review screenshots"
+        data-testid="customer-reviews-carousel"
+      >
+        <div className="review-marquee-track flex w-max">
+          <ReviewGroup />
+          <ReviewGroup duplicate />
+        </div>
       </div>
-      <p className="mt-8 text-center text-xs text-ink/55">These are placeholder cards, not real customer reviews.</p>
     </section>
   );
 }

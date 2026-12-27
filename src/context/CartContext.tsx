@@ -27,14 +27,14 @@ function load(): Line[] {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
     return Array.isArray(raw)
-      ? raw.filter((l) => l && PRODUCT_MAP[l.id] && Number.isInteger(l.qty) && l.qty > 0)
+      ? raw.filter((l) => l && PRODUCT_MAP[l.id]?.price !== null && PRODUCT_MAP[l.id]?.price !== undefined && Number.isInteger(l.qty) && l.qty > 0)
       : [];
   } catch {
     return [];
   }
 }
 
-export type CartItem = { product: Product; qty: number };
+export type CartItem = { product: Product & { price: number }; qty: number };
 
 interface CartValue {
   items: CartItem[];
@@ -85,7 +85,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [giftNote]);
 
   const value = useMemo<CartValue>(() => {
-    const items = lines.map((l) => ({ product: PRODUCT_MAP[l.id], qty: l.qty }));
+    const items = lines.flatMap((l) => {
+      const product = PRODUCT_MAP[l.id];
+      if (!product || product.price === null) return [];
+      const pricedProduct: Product & { price: number } = { ...product, price: product.price };
+      return [{ product: pricedProduct, qty: l.qty }];
+    });
     return {
       items,
       count: items.reduce((s, i) => s + i.qty, 0),
@@ -99,7 +104,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setQuickView,
       open: () => setOpen(true),
       close: () => setOpen(false),
-      add: (id) => dispatch({ type: 'add', id }),
+      add: (id) => {
+        if (PRODUCT_MAP[id]?.price !== null && PRODUCT_MAP[id]) dispatch({ type: 'add', id });
+      },
       inc: (id) => dispatch({ type: 'inc', id }),
       dec: (id) => dispatch({ type: 'dec', id }),
       remove: (id) => dispatch({ type: 'remove', id }),

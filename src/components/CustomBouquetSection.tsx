@@ -15,11 +15,11 @@ export function CustomBouquetSection() {
       <div className="mx-auto grid max-w-[1320px] items-center gap-14 px-5 sm:px-8 md:grid-cols-12">
         <Reveal className="md:col-span-6 lg:col-span-5">
           <Eyebrow light>Custom Bouquets</Eyebrow>
-          <h2 className="mt-6 font-serif text-5xl leading-[1] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 font-serif text-5xl leading-[1] sm:text-6xl lg:text-7xl">
             Dream It.
             <br />
             <em className="text-gold-light">We’ll Bloom It.</em>
-          </h2>
+          </h1>
           <p className="mt-8 text-base leading-relaxed text-ivory/85 sm:text-lg">
             Have something special in mind? Whether it’s a bouquet inspired by your favourite colours, a meaningful arrangement, or a
             one-of-a-kind floral surprise, we’d love to bring your vision to life.

@@ -8,6 +8,7 @@ import { QuickView } from './components/QuickView';
 import { CartProvider } from './context/CartContext';
 import { scrollToTop, useLenis } from './lib/scroll';
 import About from './pages/About';
+import CustomBouquets from './pages/CustomBouquets';
 import Home from './pages/Home';
 
 function ScrollToTop() {
@@ -32,6 +33,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
+            <Route path="/custom-bouquets" element={<CustomBouquets />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>

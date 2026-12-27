@@ -12,16 +12,16 @@ Already set: WhatsApp number (+91 63625 80121) in `src/config.ts` and the offici
 |---|---|
 | WhatsApp number (to change later) | `src/config.ts` → `WHATSAPP_NUMBER` (digits only with country code) |
 | Logo (to change later) | `public/images/brand/Bunch_of_Love_Logo.png` |
-| **Bouquet photos (61)** | `public/images/bouquets/` — use the **exact** filenames listed in `src/data/products.ts` |
+| **Bouquet photos (41)** | `public/images/bouquets/` — use the **exact** filenames listed in `src/data/products.ts` |
 | Founder photo (optional) | `public/images/founder/anjali-founder.jpg` |
 | Hero photo (to change later) | `public/images/hero/hero-bouquet.jpg` (keep the same name) |
+| Homepage water-flow video | `public/videos/homepage-water-flow.mp4` (muted, looping landscape crop) |
+| Customer review screenshots | `public/images/reviews/` |
 | Instagram link (optional) | `src/config.ts` → `INSTAGRAM_URL` |
 
 Images appear automatically once the file exists with the right name. Until then an elegant empty frame is shown.
 Spaces, `&` and apostrophes in filenames are fine — the code URL-encodes them.
-The catalog keeps its original `.jpg`/`.jpeg` filenames, while the site loads the matching `.png` in this folder. Original photos are kept alongside the PNGs. For new products, add a same-basename PNG cutout as well as the source photo.
-
-The full-frame closeups for **Emerald Sunburst Sunflower Mix** and **Violet Aster Bunch** remain unchanged because a reliable cutout would remove flower details.
+The current catalog uses original product photos with their backgrounds preserved. Do not remove the backgrounds from new product images.
 
 ## 2. Run locally
 
@@ -65,8 +65,10 @@ The site uses hash-based routes (`/#/about`), so refreshing any page always work
 ```
 public/
   favicon.svg
+  videos/       ← homepage water-flow video
   images/
-    bouquets/   ← 61 bouquet photos (exact filenames)
+    bouquets/   ← 41 current original product photos with backgrounds (exact filenames)
+    reviews/    ← customer review screenshots used in the homepage carousel
     brand/      ← Bunch_of_Love_Logo.png
     founder/    ← anjali-founder.jpg
 src/
@@ -81,6 +83,6 @@ src/
 
 ## Notes
 
-- The supplied list contains **61** bouquets (24 + 21 + 16). To add another, append one line to `src/data/products.ts`.
-- Testimonials are clearly marked placeholders — replace them in `src/components/TestimonialsSection.tsx` with real customer words.
+- The supplied price list contains **41** distinct products after repeated title-and-price entries are deduplicated. Products marked “On enquiry” contact you on WhatsApp instead of entering the cart.
+- The homepage review carousel uses 17 customer screenshots from the supplied review PDF.
 - Checkout opens WhatsApp with a pre-filled order; orders are confirmed by you on WhatsApp. The cart is not cleared automatically.

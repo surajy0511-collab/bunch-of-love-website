@@ -2,14 +2,14 @@
 // Format: country code + number, digits only, no "+" or spaces. Example for India: 919876543210
 export const WHATSAPP_NUMBER = '916362580121';
 
-export const INSTAGRAM_HANDLE = 'bunch.of.loveee';
+export const INSTAGRAM_HANDLE = 'bunchoflove.in';
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 
 export const CONTACT = {
   name: 'Anjali',
   phoneDisplay: '+91 63625 80121',
   phoneTel: '+916362580121',
-  email: 'anjalishaw6757@gmail.com',
+  email: 'bunchofloveee@gmail.com',
 };
 
 export const DELIVERY_TIME = 'Delivered within 24–48 hours';

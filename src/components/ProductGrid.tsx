@@ -28,7 +28,13 @@ export function ProductGrid({ category, setCategory }: Props) {
         const items = PRODUCTS.filter(
           (p) => p.category === c.key && (!q || p.name.toLowerCase().includes(q)) && (!occasion || p.occasionTags.includes(occasion)),
         );
-        if (sort !== 'featured') items.sort((a, b) => (sort === 'low' ? a.price - b.price : b.price - a.price));
+        if (sort !== 'featured') {
+          items.sort((a, b) => {
+            if (a.price === null) return b.price === null ? 0 : 1;
+            if (b.price === null) return -1;
+            return sort === 'low' ? a.price - b.price : b.price - a.price;
+          });
+        }
         return { ...c, items };
       })
       .filter((g) => g.items.length);

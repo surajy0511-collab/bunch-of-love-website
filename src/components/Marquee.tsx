@@ -1,4 +1,4 @@
-const words = ['Handcrafted in Bengaluru', 'Delivered within 24–48 hours', 'Flowers for every feeling', 'Custom creations', 'Bulk bookings for every occasion', 'Made with love'];
+const words = ['Fresh handpicked farm flowers', 'Delivered within 24–48 hours', 'Flowers for every feeling', 'Custom creations', 'Bulk bookings for every occasion', 'Made with love'];
 
 export function Marquee() {
   const row = (

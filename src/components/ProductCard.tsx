@@ -1,8 +1,8 @@
-import { Check, Maximize2, Plus } from 'lucide-react';
+import { Check, Maximize2, MessageCircle, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import type { Product } from '../data/products';
-import { bouquetSrc } from '../lib/utils';
+import { bouquetSrc, openWhatsApp } from '../lib/utils';
 import { Price } from './Price';
 import { SmartImage } from './SmartImage';
 
@@ -43,16 +43,20 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
         <button
           onClick={() => {
-            add(product.id);
-            setAdded(true);
+            if (product.price === null) {
+              openWhatsApp(`Hi Bunch of Love! I'm interested in ${product.name}. Could you please share the price and availability?`);
+            } else {
+              add(product.id);
+              setAdded(true);
+            }
           }}
           data-testid={`add-to-cart-${product.id}`}
           className={`mt-2.5 flex h-9 w-full items-center justify-center gap-1.5 border text-[10.5px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 sm:h-10 sm:text-[11px] ${
             added ? 'border-ink bg-ink text-ivory' : 'border-ink/80 text-ink hover:bg-ink hover:text-ivory'
           }`}
         >
-          {added ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-          {added ? 'Added' : 'Add to Cart'}
+          {product.price === null ? <MessageCircle className="h-3.5 w-3.5" /> : added ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+          {product.price === null ? 'Enquire on WhatsApp' : added ? 'Added' : 'Add to Cart'}
         </button>
       </div>
     </article>

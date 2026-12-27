@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { BulkBookingSection } from '../components/BulkBookingSection';
-import { CustomBouquetSection } from '../components/CustomBouquetSection';
 import { HeroSection } from '../components/HeroSection';
 import { Marquee } from '../components/Marquee';
 import { PriceCategorySection } from '../components/PriceCategorySection';
 import { ProductGrid } from '../components/ProductGrid';
 import { TestimonialsSection } from '../components/TestimonialsSection';
+import { WaterFlowSection } from '../components/WaterFlowSection';
 import type { Category } from '../data/products';
 import { scrollToId } from '../lib/scroll';
 
@@ -28,6 +28,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <WaterFlowSection />
       <Marquee />
       <PriceCategorySection
         onSelect={(c) => {
@@ -36,9 +37,8 @@ export default function Home() {
         }}
       />
       <ProductGrid category={category} setCategory={setCategory} />
-      <CustomBouquetSection />
-      <TestimonialsSection />
       <BulkBookingSection />
+      <TestimonialsSection />
     </>
   );
 }

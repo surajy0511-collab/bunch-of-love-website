@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { asset } from '../lib/utils';
 import { scrollToId } from '../lib/scroll';
 
@@ -81,8 +82,8 @@ export function HeroSection() {
                 Explore Our Collection
                 <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} />
               </button>
-              <button
-                onClick={() => scrollToId('custom')}
+              <Link
+                to="/custom-bouquets"
                 className="group inline-flex items-center gap-2 self-start text-[12px] font-medium uppercase tracking-[0.2em] text-white sm:self-auto"
                 data-testid="hero-custom-bouquet-btn"
               >
@@ -91,7 +92,7 @@ export function HeroSection() {
                   <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold-light transition-transform duration-500 group-hover:scale-x-100" />
                 </span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.5} />
-              </button>
+              </Link>
             </div>
           </motion.div>
         </div>

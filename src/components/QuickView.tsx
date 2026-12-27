@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Plus, X } from 'lucide-react';
+import { Check, MessageCircle, Plus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { CATEGORIES } from '../data/products';
 import { getLenis } from '../lib/scroll';
-import { bouquetSrc } from '../lib/utils';
+import { bouquetSrc, openWhatsApp } from '../lib/utils';
 import { Price } from './Price';
 import { SmartImage } from './SmartImage';
 
@@ -66,14 +66,18 @@ export function QuickView() {
               <p className="mt-6 text-sm leading-relaxed text-ink/70">Handcrafted to order by Bunch of Love in Bengaluru and delivered within 24–48 hours. Availability is confirmed with you on WhatsApp.</p>
               <button
                 onClick={() => {
-                  add(p.id);
-                  setAdded(true);
+                  if (p.price === null) {
+                    openWhatsApp(`Hi Bunch of Love! I'm interested in ${p.name}. Could you please share the price and availability?`);
+                  } else {
+                    add(p.id);
+                    setAdded(true);
+                  }
                 }}
                 className="btn-primary mt-8 w-full gap-2"
                 data-testid="quick-view-add-to-cart"
               >
-                {added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                {added ? 'Added — Add Another' : 'Add to Cart'}
+                {p.price === null ? <MessageCircle className="h-4 w-4" /> : added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                {p.price === null ? 'Enquire on WhatsApp' : added ? 'Added — Add Another' : 'Add to Cart'}
               </button>
             </div>
           </motion.div>

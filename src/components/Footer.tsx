@@ -20,7 +20,7 @@ export function Footer() {
           <Link to="/" className={linkCls} data-testid="footer-link-home">Home</Link>
           <button onClick={() => goSection('collections')} className={linkCls} data-testid="footer-link-collections">Collections</button>
           <Link to="/about" className={linkCls} data-testid="footer-link-about">About Us</Link>
-          <button onClick={() => goSection('custom')} className={linkCls} data-testid="footer-link-custom">Custom Bouquets</button>
+          <Link to="/custom-bouquets" className={linkCls} data-testid="footer-link-custom">Custom Bouquets</Link>
           <button onClick={() => goSection('bulk')} className={linkCls} data-testid="footer-link-bulk">Bulk Bookings</button>
         </nav>
         <div className="flex flex-col gap-3 md:col-span-4">

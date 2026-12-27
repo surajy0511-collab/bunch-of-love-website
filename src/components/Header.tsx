@@ -28,7 +28,7 @@ export function Header() {
   const links: { label: string; to?: string; section?: string }[] = [
     { label: 'Home', to: '/' },
     { label: 'Collections', section: 'collections' },
-    { label: 'Custom Bouquets', section: 'custom' },
+    { label: 'Custom Bouquets', to: '/custom-bouquets' },
     { label: 'About Us', to: '/about' },
   ];
 

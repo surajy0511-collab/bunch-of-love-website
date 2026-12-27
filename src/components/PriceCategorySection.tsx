@@ -11,7 +11,7 @@ const cards: { key: Category; range: string; title: string; desc: string; cta: s
     title: 'Little Gestures, Big Feelings',
     desc: 'Beautiful blooms for everyday surprises and thoughtful moments.',
     cta: 'Explore Under ₹1,000',
-    image: 'Sunshine Gerbera Posy-899-Below1000.jpg',
+    image: 'sunshine-five-750-Below1000.jpg',
   },
   {
     key: '1000to2000',
@@ -19,7 +19,7 @@ const cards: { key: Category; range: string; title: string; desc: string; cta: s
     title: 'Beautifully Thoughtful',
     desc: 'Elegant floral arrangements for moments worth celebrating.',
     cta: 'Explore the Collection',
-    image: 'Lavender Cloud Hydrangea-1299-1000to2000.jpg',
+    image: 'birthday-bloom-1299-1000to2000.jpg',
   },
   {
     key: 'Above2000',
@@ -27,7 +27,7 @@ const cards: { key: Category; range: string; title: string; desc: string; cta: s
     title: 'The Art of Luxury',
     desc: 'Statement bouquets designed to make extraordinary moments unforgettable.',
     cta: 'Discover Luxury',
-    image: 'Royal Red Rose Tulip Grandeur-7499-Above2000.jpg',
+    image: 'princess-bouquet-8000-Above2000.jpg',
   },
 ];
 
@@ -56,7 +56,7 @@ export function PriceCategorySection({ onSelect }: { onSelect: (c: Category) => 
             >
               <div className="relative">
                 <SmartImage
-                  src={bouquetSrc(c.image)}
+                  src={bouquetSrc(c.image, true)}
                   alt={`${c.title} — bouquets ${c.range}`}
                   className="aspect-[4/5] w-full"
                   imgClassName="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]"
