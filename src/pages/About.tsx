@@ -55,6 +55,8 @@ export default function About() {
             src={asset('images/founder/anjali-founder.jpg')}
             alt="Anjali, founder of Bunch of Love"
             className="aspect-[4/5] w-full rounded-t-full"
+            imgClassName="object-[50%_42%]"
+            eager
           />
           <p className="mt-4 text-xs uppercase tracking-[0.22em] text-ink/60">Anjali — Founder, Bunch of Love</p>
         </Reveal>
